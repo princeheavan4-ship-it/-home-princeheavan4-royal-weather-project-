@@ -1,0 +1,14 @@
+[Unit]
+Description=Royal Weather Flask Server
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/royal-weather-project
+Environment=OPENWEATHER_API_KEY=REPLACE_WITH_KEY
+ExecStart=/usr/bin/python3 server.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

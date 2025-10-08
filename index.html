@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Weather</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <h1 class="title">Royal Weather</h1>
+
+        <section class="controls" aria-label="Search and actions">
+            <div class="search">
+                <label for="cityInput" class="visually-hidden">City</label>
+                <input id="cityInput" type="search" placeholder="Enter city (e.g. London)" aria-label="Search city">
+                <button id="searchBtn" aria-label="Search city">Search</button>
+            </div>
+            <div class="actions">
+                <button id="geolocateBtn">Use my location</button>
+                <button id="refreshBtn" title="Refresh">↻</button>
+                <label class="unit-toggle">
+                    <input id="unitToggle" type="checkbox">
+                    <span id="unitLabel">°F</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- SVG icon sprite (hidden) -->
+        <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+            <symbol id="icon-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+                <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M12 1v2"/>
+                    <path d="M12 21v2"/>
+                    <path d="M4.2 4.2l1.4 1.4"/>
+                    <path d="M18.4 18.4l1.4 1.4"/>
+                    <path d="M1 12h2"/>
+                    <path d="M21 12h2"/>
+                    <path d="M4.2 19.8l1.4-1.4"/>
+                    <path d="M18.4 5.6l1.4-1.4"/>
+                </g>
+            </symbol>
+            <symbol id="icon-cloud" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M20 17.58A4.5 4.5 0 0016.5 13H7.9A3.6 3.6 0 004 16.6 3.4 3.4 0 007.4 20h9.1a3.5 3.5 0 003.5-2.42z"/>
+            </symbol>
+            <symbol id="icon-rain" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M16 13a4 4 0 00-4-4 4 4 0 00-4 4"/>
+                <g stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+                    <path d="M8 19l0 2"/>
+                    <path d="M12 19l0 2"/>
+                    <path d="M16 19l0 2"/>
+                </g>
+            </symbol>
+            <symbol id="icon-snow" viewBox="0 0 24 24">
+                <g stroke="currentColor" stroke-linecap="round" stroke-width="1.6" fill="none">
+                    <path d="M12 6v12"/>
+                    <path d="M8 10l8 4"/>
+                    <path d="M8 14l8-4"/>
+                </g>
+            </symbol>
+            <symbol id="icon-thunder" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M13 2L3 14h7l-1 8 10-12h-7z"/>
+            </symbol>
+        </svg>
+
+        <section id="card" class="card" aria-live="polite">
+            <div class="card-head">
+                <svg class="weather-icon" width="48" height="48" aria-hidden="true"><use href="#icon-sun"></use></svg>
+                <div>
+                    <div class="location" id="locationName">—</div>
+                    <div id="description" class="description">—</div>
+                </div>
+            </div>
+            <div class="temp-row">
+                <div id="temperature" class="temperature">--</div>
+                <div id="unit" class="unit">°F</div>
+            </div>
+            <div id="details" class="details"></div>
+            <div id="error" class="error" role="alert" aria-live="assertive"></div>
+        </section>
+
+        <section id="forecast" class="forecast" aria-label="Short forecast">
+            <!-- Forecast items will be injected here -->
+        </section>
+
+        <section id="recent" class="recent" aria-label="Recent searches">
+            <h2 class="visually-hidden">Recent searches</h2>
+            <div id="recentList" class="recent-list"></div>
+        </section>
+
+        <section id="hourly" class="hourly" aria-label="Hourly forecast">
+            <h2 class="visually-hidden">Hourly forecast chart</h2>
+            <canvas id="hourlyChart" width="600" height="200" aria-hidden="false"></canvas>
+        </section>
+
+        <footer class="footer">Data from Open-Meteo & Nominatim • No API key required</footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
