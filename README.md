@@ -8,41 +8,21 @@ Files
 - `script.js` — client-side logic (geocoding, weather fetch, UI, persistence)
 
 Run locally
-1. Start a local static server from the `royal-weather-project` folder. Using Python 3:
+The included Node.js server can be used to serve the static files and provide a secure OpenWeather proxy (set env var `OPENWEATHER_API_KEY` on the server).
 
+1. Install dependencies:
 ```bash
-cd royal-weather-project
-python3 -m http.server 8001
-```
-
-2. Open http://localhost:8001 in your browser.
-
-Alternatively you can run the included Node server which also provides a secure OpenWeather proxy (set env var OPENWEATHER_API_KEY on the server):
-
-```bash
-cd royal-weather-project
 npm install
-OPENWEATHER_API_KEY=your_key_here node server.js
 ```
 
-Then open http://localhost:8001.
-
-Python proxy (no npm required)
----------------------------------
-If you don't want to use Node, a minimal Flask proxy is included. It serves the static files and proxies OpenWeather requests using the `OPENWEATHER_API_KEY` environment variable.
-
+2. Start the server:
 ```bash
-cd royal-weather-project
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+# For OpenWeather proxy, set the API key
 export OPENWEATHER_API_KEY=your_key_here
-python3 server.py
+node server.js
 ```
 
-Then open http://localhost:8001
-
-Note: This repository includes `requirements.txt`. Install the Python dependencies before running the Flask server. If you see "ModuleNotFoundError: No module named 'flask'", run the pip install step above.
+3. Open http://localhost:8001 in your browser.
 
 Using a custom domain (royalweather.org)
 ---------------------------------------
@@ -59,15 +39,7 @@ sudo apt install certbot python3-certbot-nginx  # or certbot for standalone
 sudo certbot --nginx -d royalweather.org -d www.royalweather.org
 ```
 
-4. Configure the server to set the canonical domain and enable HTTPS redirects. You can set the `DOMAIN` environment variable before starting the Flask server:
-
-```bash
-export DOMAIN=royalweather.org
-export OPENWEATHER_API_KEY=your_key_here
-python3 server.py
-```
-
-5. Alternatively, run the Node server variant and configure your webserver (nginx) to proxy to the Node/Flask server and manage TLS there.
+4. Configure your webserver (e.g., nginx) to proxy requests to the Node.js server and manage TLS termination there. The Node server does not handle canonical domain redirects itself.
 
 CNAME
 -----
@@ -92,17 +64,6 @@ localStorage.setItem('OPENWEATHER_API_KEY','your_key_here')
 
 Playwright E2E tests
 - Install dev deps and run tests:
-
-```bash
-cd royal-weather-project
-npm install
-# Start the server (in a separate terminal)
-python3 -m http.server 8001
-# In this terminal run:
-npx playwright test
-```
-
-With the Node server and the updated tests you can run:
 
 ```bash
 cd royal-weather-project

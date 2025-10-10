@@ -1,5 +1,5 @@
 [Unit]
-Description=Royal Weather Flask Server
+Description=Royal Weather Node.js Server
 After=network.target
 
 [Service]
@@ -7,7 +7,7 @@ User=www-data
 Group=www-data
 WorkingDirectory=/var/www/royal-weather-project
 Environment=OPENWEATHER_API_KEY=REPLACE_WITH_KEY
-ExecStart=/usr/bin/python3 server.py
+ExecStart=/usr/bin/node server.js
 Restart=on-failure
 
 [Install]
