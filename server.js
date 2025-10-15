@@ -5,6 +5,9 @@ const path = require('path');
 const app = express();
 
 const PORT = process.env.PORT || 8001;
+// For the OpenWeather integration to work, you need to add your API key to a .env file.
+// For example:
+// OPENWEATHER_API_KEY=your_key_here
 const OPENWEATHER_API_KEY = process.env.OPENWEATHER_API_KEY || null;
 
 app.use(express.json());

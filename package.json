@@ -8,11 +8,9 @@
     "test:e2e:headed": "npx playwright test --headed"
   },
   "dependencies": {
+    "dotenv": "^16.6.1",
     "express": "^4.18.2",
     "node-fetch": "^2.6.7"
-  },
-  "optionalDependencies": {
-    "dotenv": "^16.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0",

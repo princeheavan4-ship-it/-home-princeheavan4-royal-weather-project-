@@ -10,17 +10,31 @@ Files
 Run locally
 The included Node.js server can be used to serve the static files and provide a secure OpenWeather proxy (set env var `OPENWEATHER_API_KEY` on the server).
 
-1. Install dependencies:
-```bash
-npm install
-```
+### Local Development
 
-2. Start the server:
-```bash
-# For OpenWeather proxy, set the API key
-export OPENWEATHER_API_KEY=your_key_here
-node server.js
-```
+To set up the project for local development, follow these steps:
+
+1.  **Install dependencies:**
+
+    ```bash
+    npm install
+    ```
+
+2.  **Set up the `.env` file:**
+
+    Create a `.env` file in the root of the project and add the following line:
+
+    ```
+    OPENWEATHER_API_KEY=your_key_here
+    ```
+
+    Replace `your_key_here` with your actual OpenWeather API key.
+
+3.  **Start the server:**
+
+    ```bash
+    node server.js
+    ```
 
 3. Open http://localhost:8001 in your browser.
 
